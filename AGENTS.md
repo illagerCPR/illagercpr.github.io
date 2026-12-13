@@ -31,7 +31,7 @@ illagerCPR 个人主页仓库（GitHub Pages）。单页纯静态站点，无构
 
 - 作品展厅布局：顶部 `.topbar` 放品牌、章节导航与主题开关；`main` 依次是 `.intro` 身份介绍（头像、名字、定位语、外链）、sticky 筛选条与三个 section。
 - 三个 section 固定为「网页项目」`#web`、「开源项目」`#oss`、「分支项目」`#fork`。
-- 网页项目区：2 个 `.plate` 版面（watermark、Tiderift，内联 SVG 示意图 + `.plate-body` 内容）+ 4 个目录行 + 1 个 `.soon-item` 占位行（共 6 个项目）。示意图为装饰元素，使用 `aria-hidden="true"`，配色引用主题变量；立体示意图用 `.cube-top` / `.cube-left` / `.cube-right` / `.cube-line`（Tiderift 是 3×3 的浮空体素块）。
+- 网页项目区：2 个 `.plate` 版面（watermark、Tiderift，内联 SVG 示意图 + `.plate-body` 内容）+ 5 个目录行（10492、net-tools、cf-chat、pic-privacy-rm、chat）+ 1 个 `.soon-item` 占位行（共 7 个项目）。chat 条目有两个入口：整行指向 `/chat/`，许可证右侧的 `BYOK ↗` 指向 `byokonly.chat.illageraris.dpdns.org`。示意图为装饰元素，使用 `aria-hidden="true"`，配色引用主题变量；立体示意图用 `.cube-top` / `.cube-left` / `.cube-right` / `.cube-line`（Tiderift 是 3×3 的浮空体素块）。
 - 开源项目区：13 个条目，Tiderift 是 feature 行（它同时列在网页项目区），其余为普通目录行。
 - 分支项目区：2 个条目，AppliedE 是 feature 行（上游 `62832/AppliedE` 的维护分支），chat 是普通行（上游 `deepseek-ai/chat-demo`）。AppliedE 文档在本地 `~/projects/AppliedE/wiki`。
 - 目录行结构是 `<li>` → `div.row` → 整行覆盖链接 `a.row-cover` + 内容列 + `.row-meta`。**整行链接不是 `<a class="row">`**：行内还要放 Releases 链接，`<a>` 不能嵌套。`a.row-cover` 绝对定位铺满整行（`z-index:1`），行内其他链接用 `a.flag`（`z-index:2`）叠在其上。
@@ -66,6 +66,7 @@ illagerCPR 个人主页仓库（GitHub Pages）。单页纯静态站点，无构
   - `RELEASES ↗` —— 唯一的行内链接，指向 `https://github.com/illagerCPR/<repo>/releases`，**不带版本号**；网页项目区不放它。
 - 事实来源：镜像看仓库 workflow 的 `ghcr.io` 推送与 `ghcr.io/<owner>/<image>:latest` manifest；Pages 看 `gh api repos/illagerCPR/<repo>/pages`；Cloudflare 看 workflow 里的 `cloudflare/wrangler-action`。标注前先核实，别按仓库名猜。
 - 有 Release 的仓库才标 `RELEASES`；网页项目区已有 LIVE 与「打开」入口，不再重复放版本链接。
+- 同一项目的第二个入口写成 `a.flag` 链接（如 chat 的 `BYOK ↗` → `byokonly.chat.illageraris.dpdns.org`），紧贴 `.lic` 右侧，整行主链接仍指向主入口。
 
 ## 主题与样式
 

@@ -14,6 +14,7 @@
 - [net-tools](https://net-tools.illageraris.dpdns.org/) — 网络检测工具集（Cloudflare 部署，访问时可能需通过人机验证）
 - [cf-chat](https://chat.illageraris.dpdns.org/) — AI 对话页（Cloudflare 部署，入口受 Access 认证保护）
 - [pic-privacy-rm](https://www.illageraris.dpdns.org/pic-privacy-rm/) — 图片元数据清理
+- [chat](https://www.illageraris.dpdns.org/chat/) — Aris Chat，基于 DeepSeek API 的聊天客户端（另有 [BYOK 专用入口](https://byokonly.chat.illageraris.dpdns.org/)）
 - 预留一个占位，供未来项目使用
 
 ## 开源项目

@@ -304,7 +304,7 @@
   <header class="topbar anim" style="--i:0">
     <a class="brand" href="#main" aria-label="illagerCPR 首页"><span class="brand-mark" aria-hidden="true">iC</span>illagerCPR</a>
     <nav class="main-nav" aria-label="页面导航">
-      <a href="#web"><span>网页项目</span><span class="c" data-nav-count="web">06</span></a>
+      <a href="#web"><span>网页项目</span><span class="c" data-nav-count="web">07</span></a>
       <a href="#oss"><span>开源项目</span><span class="c" data-nav-count="oss">13</span></a>
       <a href="#fork"><span>分支项目</span><span class="c" data-nav-count="fork">02</span></a>
     </nav>
@@ -351,12 +351,12 @@
         <button class="fchip" type="button" data-filter="vue" aria-pressed="false">Vue</button>
         <button class="fchip" type="button" data-filter="astro" aria-pressed="false">Astro</button>
       </div>
-      <span class="fcount" aria-live="polite"><b id="shown">21</b> / 21 项</span>
+      <span class="fcount" aria-live="polite"><b id="shown">22</b> / 22 项</span>
     </div>
 
     <section class="sect" id="web" data-section="web" aria-labelledby="web-title">
       <header class="sec-head anim" style="--i:3">
-        <p class="kicker"><span class="idx">01</span><span class="lbl">/ WEB PROJECTS</span><span class="meta-count" data-count="web">06</span></p>
+        <p class="kicker"><span class="idx">01</span><span class="lbl">/ WEB PROJECTS</span><span class="meta-count" data-count="web">07</span></p>
         <h2 id="web-title">网页项目</h2>
         <p class="sub">打开即用的 Web 应用：有完全在浏览器本地运行的工具，也有带服务端的在线服务。</p>
       </header>
@@ -457,7 +457,19 @@
             <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li class="row-item soon-item anim" data-kind="web" data-stack="" style="--i:10">
+        <li class="row-item entry anim" data-kind="web" data-stack="ts" style="--i:10">
+          <div class="row">
+            <a class="row-cover" href="https://www.illageraris.dpdns.org/chat/" target="_blank" rel="noopener" aria-label="chat · 打开在线体验"></a>
+            <span class="no">07</span>
+            <div>
+              <h3>chat <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><a class="flag" href="https://byokonly.chat.illageraris.dpdns.org/" target="_blank" rel="noopener" title="BYOK 专用入口（Cloudflare 部署）">BYOK ↗</a><span class="flag" title="GitHub Pages 部署">PAGES</span></span></h3>
+              <p class="desc">Aris Chat：基于 DeepSeek API 的聊天客户端，流式回答与深度思考、多会话与历史搜索、附件与语音、Markdown／公式／图表、可选长期记忆，也能换用 Anthropic 或 OpenAI 兼容端点。另有 BYOK 专用入口。</p>
+              <div class="tags"><span class="tag">AI 对话</span><span class="tag">DeepSeek API</span><span class="tag">BYOK 入口</span></div>
+            </div>
+            <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
+        </li>
+        <li class="row-item soon-item anim" data-kind="web" data-stack="" style="--i:11">
           <div class="row soon">
             <span class="no">--</span>
             <div>
@@ -739,7 +751,7 @@
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
     var navCounts = Array.prototype.slice.call(document.querySelectorAll('[data-nav-count]'));
     var shownEl = document.getElementById('shown');
-    var totals = { web: 6, oss: 13, fork: 2 };
+    var totals = { web: 7, oss: 13, fork: 2 };
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
