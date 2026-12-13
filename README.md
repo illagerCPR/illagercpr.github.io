@@ -2,7 +2,7 @@
 
 基于 GitHub Pages 的个人主页（自定义域名）：<https://www.illageraris.dpdns.org/>
 
-采用作品展厅布局：顶部导航、个人介绍、带轻量示意图的重点项目与项目目录。单页纯静态站，零依赖、无构建，手机与桌面自适应。默认跟随系统的明暗偏好，也可以手动切换；项目可按类型或语言筛选，有许可协议的项目会标注协议类型。
+采用作品展厅布局：顶部导航、个人介绍、带轻量示意图的重点项目与项目目录。单页纯静态站，零依赖、无构建，手机与桌面自适应。默认跟随系统的明暗偏好，也可以手动切换；项目可按类型或语言筛选。条目会标注许可协议，以及是否提供 Docker 镜像、是否部署在 GitHub Pages 或 Cloudflare，有版本发布的仓库还会给出 Releases 入口。
 
 ## 网页项目
 
@@ -20,24 +20,26 @@
 
 托管在 GitHub 上的仓库：
 
-- [Tiderift](https://github.com/illagerCPR/Tiderift) — JavaScript / Three.js
-- [watermark](https://github.com/illagerCPR/watermark) — JavaScript / Canvas
-- [keyshow](https://github.com/illagerCPR/keyshow) — Rust / Vue 3 / Tauri 2
-- [hanoi](https://github.com/illagerCPR/hanoi) — Python / tkinter
-- [deepseek-harness-startup](https://github.com/illagerCPR/deepseek-harness-startup) — Python / PyInstaller
-- [video-watermark](https://github.com/illagerCPR/video-watermark) — Python / ffmpeg
-- [LAN-Drop](https://github.com/illagerCPR/LAN-Drop) — Node.js / Kotlin
+- [Tiderift](https://github.com/illagerCPR/Tiderift) — JavaScript / Three.js（含 Docker 镜像）
+- [watermark](https://github.com/illagerCPR/watermark) — TypeScript / Canvas
+- [keyshow](https://github.com/illagerCPR/keyshow) — Vue 3 / Tauri 2 / Rust
+- [hanoi](https://github.com/illagerCPR/hanoi) — Rust，单文件三入口（GUI / TUI / CLI）的汉诺塔
+- [video-watermark](https://github.com/illagerCPR/video-watermark) — Rust / ffmpeg，桌面视频水印
+- [LAN-Drop](https://github.com/illagerCPR/LAN-Drop) — Kotlin 客户端 / Node.js 服务端，局域网传输
 - [the-truth](https://github.com/illagerCPR/the-truth) — Java / NeoForge
 - [creative-container](https://github.com/illagerCPR/creative-container) — Java / NeoForge
 - [uncrafting-table-limit](https://github.com/illagerCPR/uncrafting-table-limit) — Java / NeoForge
 - [dsh-sudo-approve](https://github.com/illagerCPR/dsh-sudo-approve) — JavaScript / DeepSeek Harness 插件
 - [dsh-init](https://github.com/illagerCPR/dsh-init) — JavaScript / DeepSeek Harness 插件
+- [fake-llm-provider](https://github.com/illagerCPR/fake-llm-provider) — TypeScript，可编排的假 LLM 上游（含 Docker 镜像）
+- [container-demo](https://github.com/illagerCPR/container-demo) — C，约 700 行的极简容器 minictr
 
 ## 分支项目
 
-从上游接手维护的分支：
+以上游仓库为起点继续开发或接手维护的分支：
 
 - [AppliedE](https://github.com/illagerCPR/AppliedE) — ProjectE EMC 与 AE2 ME 网络的集成，上游 `62832/AppliedE` 的维护分支
+- [chat](https://github.com/illagerCPR/chat) — 基于 DeepSeek API 的聊天客户端（Aris Chat），上游 `deepseek-ai/chat-demo` 的分支；可静态托管、Docker 自托管或部署到 Cloudflare，含 Docker 镜像
 
 ## 链接
 
@@ -48,6 +50,5 @@
 
 以下服务均需通过 Cloudflare Access 认证：
 
-- [Gitea](https://gitea.illageraris.dpdns.org/) — 私有 Gitea
 - [GitLab](https://gitlab.illageraris.dpdns.org/) — 私有 GitLab
 - [Docker 监测](https://docker.illageraris.dpdns.org/) — Docker 服务监测

@@ -59,6 +59,10 @@
     --java: #965437;
     --node: #42713b;
     --ts: #2f6fb2;
+    --c: #456177;
+    --kotlin: #7b3fa0;
+    --vue: #2f7d5b;
+    --astro: #a65a1f;
     --shadow: 0 12px 32px rgb(25 48 92 / .06);
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -90,6 +94,10 @@
     --java: #dfa581;
     --node: #9bc78e;
     --ts: #8db9e8;
+    --c: #9db4c9;
+    --kotlin: #c79bea;
+    --vue: #8ad6a9;
+    --astro: #e8a86a;
     --shadow: 0 12px 32px rgb(0 0 0 / .12);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -199,7 +207,11 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .plate .tags { margin-top: 16px; }
   .tag { font-size: 10px; color: var(--muted); background: var(--chip); padding: 3px 8px; border-radius: 4px; }
-  .lic { flex: none; font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; line-height: 1.7; white-space: nowrap; }
+  .lic, .flag { flex: none; font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; line-height: 1.7; white-space: nowrap; }
+  .flag { letter-spacing: .04em; }
+  .flags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  a.flag { position: relative; z-index: 2; }
+  a.flag:hover { color: var(--accent); border-color: var(--accent); }
   .plate-foot { margin-top: auto; padding-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .plate-foot code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--muted); }
   .go { flex: none; display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 12px; }
@@ -208,7 +220,8 @@
   .rows { list-style: none; }
   .row-item { border-top: 1px solid var(--rule); }
   .row-item:last-child { border-bottom: 1px solid var(--rule); }
-  .row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 124px; gap: 16px; align-items: start; padding: 25px 12px; border-radius: 5px; transition: background .2s var(--ease); }
+  .row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 124px; gap: 16px; align-items: start; padding: 25px 12px; border-radius: 5px; transition: background .2s var(--ease); }
+  .row-cover { position: absolute; inset: 0; z-index: 1; border-radius: 5px; }
   .row:hover { background: var(--hl); }
   .row .no { font-family: var(--mono); font-size: 10px; color: var(--muted); padding-top: 5px; }
   .row h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -219,6 +232,7 @@
   .lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
   .lang i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
   .js { color: var(--js); } .rust { color: var(--rust); } .py { color: var(--py); } .java { color: var(--java); } .node { color: var(--node); } .ts { color: var(--ts); }
+  .lang.c { color: var(--c); } .lang.kotlin { color: var(--kotlin); } .lang.vue { color: var(--vue); } .lang.astro { color: var(--astro); }
   .row.feature { margin: 14px 0; padding: 28px 24px; background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 8px; }
   .row.feature:hover { border-color: var(--accent); }
   .row.feature h3 { font-size: 24px; }
@@ -291,8 +305,8 @@
     <a class="brand" href="#main" aria-label="illagerCPR 首页"><span class="brand-mark" aria-hidden="true">iC</span>illagerCPR</a>
     <nav class="main-nav" aria-label="页面导航">
       <a href="#web"><span>网页项目</span><span class="c" data-nav-count="web">06</span></a>
-      <a href="#oss"><span>开源项目</span><span class="c" data-nav-count="oss">12</span></a>
-      <a href="#fork"><span>分支项目</span><span class="c" data-nav-count="fork">01</span></a>
+      <a href="#oss"><span>开源项目</span><span class="c" data-nav-count="oss">13</span></a>
+      <a href="#fork"><span>分支项目</span><span class="c" data-nav-count="fork">02</span></a>
     </nav>
     <button class="theme" id="theme" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="theme-label">深色</span><span class="sr-only">主题</span></button>
   </header>
@@ -315,7 +329,6 @@
         </div>
         <div class="intro-svc">
           <span class="lbl">SERVICES</span>
-          <a href="https://gitea.illageraris.dpdns.org/" target="_blank" rel="noopener">Gitea <span aria-hidden="true">↗</span></a>
           <a href="https://gitlab.illageraris.dpdns.org/" target="_blank" rel="noopener">GitLab <span aria-hidden="true">↗</span></a>
           <a href="https://docker.illageraris.dpdns.org/" target="_blank" rel="noopener">Docker 监测 <span aria-hidden="true">↗</span></a>
           <span class="note">均需 Cloudflare Access 认证</span>
@@ -331,12 +344,14 @@
         <button class="fchip" type="button" data-filter="fork" aria-pressed="false">分支项目</button>
         <button class="fchip" type="button" data-filter="js" aria-pressed="false">JavaScript</button>
         <button class="fchip" type="button" data-filter="ts" aria-pressed="false">TypeScript</button>
-        <button class="fchip" type="button" data-filter="py" aria-pressed="false">Python</button>
         <button class="fchip" type="button" data-filter="java" aria-pressed="false">Java</button>
         <button class="fchip" type="button" data-filter="rust" aria-pressed="false">Rust</button>
-        <button class="fchip" type="button" data-filter="node" aria-pressed="false">Node.js</button>
+        <button class="fchip" type="button" data-filter="c" aria-pressed="false">C</button>
+        <button class="fchip" type="button" data-filter="kotlin" aria-pressed="false">Kotlin</button>
+        <button class="fchip" type="button" data-filter="vue" aria-pressed="false">Vue</button>
+        <button class="fchip" type="button" data-filter="astro" aria-pressed="false">Astro</button>
       </div>
-      <span class="fcount" aria-live="polite"><b id="shown">19</b> / 19 项</span>
+      <span class="fcount" aria-live="polite"><b id="shown">21</b> / 21 项</span>
     </div>
 
     <section class="sect" id="web" data-section="web" aria-labelledby="web-title">
@@ -347,7 +362,7 @@
       </header>
 
       <div class="plates">
-        <a class="plate entry anim" data-kind="web" data-stack="js" style="--i:4" href="https://www.illageraris.dpdns.org/watermark/" target="_blank" rel="noopener">
+        <a class="plate entry anim" data-kind="web" data-stack="ts" style="--i:4" href="https://www.illageraris.dpdns.org/watermark/" target="_blank" rel="noopener">
           <div class="preview" aria-hidden="true">
             <svg viewBox="0 0 560 248" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs><clipPath id="wm-frame"><rect x="120" y="37" width="320" height="180" rx="7"/></clipPath></defs>
@@ -371,7 +386,7 @@
           </div>
           <div class="plate-body">
             <div class="plate-top"><span>01</span><span class="live"><i aria-hidden="true"></i>LIVE</span></div>
-            <h3>watermark <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+            <h3>watermark <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="GitHub Pages 部署">PAGES</span></span></h3>
             <p class="desc">图片水印工具：多行文本平铺、DFT 频域盲水印（无需原图提取）、批量处理。零依赖，图片不会离开浏览器。</p>
             <div class="tags"><span class="tag">图片工具</span><span class="tag">本地处理</span></div>
             <div class="plate-foot">
@@ -387,7 +402,7 @@
           </div>
           <div class="plate-body">
             <div class="plate-top"><span>02</span><span class="live"><i aria-hidden="true"></i>LIVE</span></div>
-            <h3>Tiderift <span class="lic" title="GNU Affero General Public License v3.0"><span class="sr-only">许可协议：</span>AGPL-3.0</span></h3>
+            <h3>Tiderift <span class="lic" title="GNU Affero General Public License v3.0"><span class="sr-only">许可协议：</span>AGPL-3.0</span> <span class="flags"><span class="flag" title="GitHub Pages 部署">PAGES</span></span></h3>
             <p class="desc">网页版 3D 沙盒游戏（原 CubeWorld）：程序化无限世界，主世界／下界／末地／天域多维度，挖掘放置合成、体素光照与昼夜循环、怪物与红石、村庄要塞与村民交易，11 种语言界面，多槽位本地存档并可局域网联机。基于 Vite + Three.js。</p>
             <div class="tags"><span class="tag">3D 沙盒</span><span class="tag">体素世界</span><span class="tag">局域网联机</span></div>
             <div class="plate-foot">
@@ -403,28 +418,28 @@
           <a class="row" href="https://www.illageraris.dpdns.org/10492/" target="_blank" rel="noopener">
             <span class="no">03</span>
             <div>
-              <h3>10492</h3>
+              <h3>10492 <span class="flags"><span class="flag" title="GitHub Pages 部署">PAGES</span></span></h3>
               <p class="desc">做好心理准备。</p>
             </div>
             <div class="row-meta"><span class="lang"><i aria-hidden="true" style="background: var(--accent)"></i>LIVE</span><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li class="row-item entry anim" data-kind="web" data-stack="ts" style="--i:7">
+        <li class="row-item entry anim" data-kind="web" data-stack="astro" style="--i:7">
           <a class="row" href="https://net-tools.illageraris.dpdns.org/" target="_blank" rel="noopener">
             <span class="no">04</span>
             <div>
-              <h3>net-tools <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>net-tools <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="Cloudflare Pages 部署">CF</span></span></h3>
               <p class="desc">网络检测工具集：出口 IP 与 ASN、IP 归属与 RDAP、DNS 记录与 DNSSEC、DNS 泄漏对照、请求头与 TLS 指纹、TCP 端口探测、证书历史。部署在 Cloudflare，访问时可能需要通过人机验证。</p>
               <div class="tags"><span class="tag">网络诊断</span><span class="tag">DNS</span><span class="tag">Cloudflare</span></div>
             </div>
-            <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
+            <div class="row-meta"><span class="lang astro"><i aria-hidden="true"></i>Astro</span><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
         <li class="row-item entry anim" data-kind="web" data-stack="ts" style="--i:8">
           <a class="row" href="https://chat.illageraris.dpdns.org/" target="_blank" rel="noopener">
             <span class="no">05</span>
             <div>
-              <h3>cf-chat <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>cf-chat <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="Cloudflare Workers 部署">CF</span></span></h3>
               <p class="desc">跑在 Cloudflare Workers 上的 AI 对话页：流式输出、思考过程折叠、Token 用量统计、多会话本地保存；默认使用 Workers AI，也可自带 API Key 接入任意 OpenAI 兼容服务。入口受 Cloudflare Access 保护，需要先通过身份验证。</p>
               <div class="tags"><span class="tag">AI 对话</span><span class="tag">Workers AI</span><span class="tag">Access 认证</span></div>
             </div>
@@ -435,7 +450,7 @@
           <a class="row" href="https://www.illageraris.dpdns.org/pic-privacy-rm/" target="_blank" rel="noopener">
             <span class="no">06</span>
             <div>
-              <h3>pic-privacy-rm <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>pic-privacy-rm <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="GitHub Pages 部署">PAGES</span></span></h3>
               <p class="desc">浏览器端图片元数据清理：逐字节移除 JPEG／PNG／WebP／GIF／HEIC／AVIF／TIFF 中的 EXIF、GPS、XMP、IPTC 与 C2PA 记录，保留像素与色彩配置，导出后再校验一遍。</p>
               <div class="tags"><span class="tag">隐私</span><span class="tag">图片元数据</span><span class="tag">本地处理</span></div>
             </div>
@@ -457,165 +472,202 @@
 
     <section class="sect" id="oss" data-section="oss" aria-labelledby="oss-title">
       <header class="sec-head">
-        <p class="kicker"><span class="idx">02</span><span class="lbl">/ OPEN SOURCE</span><span class="meta-count" data-count="oss">12</span></p>
+        <p class="kicker"><span class="idx">02</span><span class="lbl">/ OPEN SOURCE</span><span class="meta-count" data-count="oss">13</span></p>
         <h2 id="oss-title">开源项目</h2>
         <p class="sub">托管在 GitHub 上的仓库，按语言标注技术栈。</p>
       </header>
 
       <ul class="rows">
         <li class="row-item entry" data-kind="oss" data-stack="js">
-          <a class="row feature" href="https://github.com/illagerCPR/Tiderift" target="_blank" rel="noopener">
+          <div class="row feature">
+            <a class="row-cover" href="https://github.com/illagerCPR/Tiderift" target="_blank" rel="noopener" aria-label="Tiderift · 打开 GitHub 仓库"></a>
             <span class="no">07</span>
             <div>
-              <h3>Tiderift <span class="lic" title="GNU Affero General Public License v3.0"><span class="sr-only">许可协议：</span>AGPL-3.0</span></h3>
+              <h3>Tiderift <span class="lic" title="GNU Affero General Public License v3.0"><span class="sr-only">许可协议：</span>AGPL-3.0</span> <span class="flags"><span class="flag" title="Docker 镜像 ghcr.io/illagercpr/tiderift-server">DOCKER</span><span class="flag" title="GitHub Pages 部署">PAGES</span><a class="flag" href="https://github.com/illagerCPR/Tiderift/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">网页版 3D 沙盒游戏（原 CubeWorld）：程序化无限世界，主世界／下界／末地／天域多维度，挖掘放置合成、体素光照与昼夜循环、怪物与红石、村庄要塞与村民交易，11 种语言界面，多槽位本地存档并可局域网联机。基于 Vite + Three.js。</p>
               <div class="tags"><span class="tag">JavaScript</span><span class="tag">Three.js</span><span class="tag">局域网联机</span></div>
             </div>
             <div class="row-meta"><span class="lang js"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
         </li>
-        <li class="row-item entry" data-kind="oss" data-stack="js">
-          <a class="row" href="https://github.com/illagerCPR/watermark" target="_blank" rel="noopener">
+        <li class="row-item entry" data-kind="oss" data-stack="ts">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/watermark" target="_blank" rel="noopener" aria-label="watermark · 打开 GitHub 仓库"></a>
             <span class="no">08</span>
             <div>
-              <h3>watermark <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>watermark <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="GitHub Pages 部署">PAGES</span><a class="flag" href="https://github.com/illagerCPR/watermark/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">图片水印工具：多行文本平铺、DFT 频域盲水印与批量处理，基于 Canvas API，零外部库。</p>
               <div class="tags"><span class="tag">图片处理</span><span class="tag">Canvas</span></div>
             </div>
-            <div class="row-meta"><span class="lang js"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+            <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
-        <li class="row-item entry" data-kind="oss" data-stack="rust">
-          <a class="row" href="https://github.com/illagerCPR/keyshow" target="_blank" rel="noopener">
+        <li class="row-item entry" data-kind="oss" data-stack="vue">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/keyshow" target="_blank" rel="noopener" aria-label="keyshow · 打开 GitHub 仓库"></a>
             <span class="no">09</span>
             <div>
-              <h3>keyshow <span class="lic" title="The Unlicense"><span class="sr-only">许可协议：</span>Unlicense</span></h3>
+              <h3>keyshow <span class="lic" title="The Unlicense"><span class="sr-only">许可协议：</span>Unlicense</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/keyshow/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">桌面端键盘、鼠标与手柄操作实时监控：组合键、滚轮、Xbox / PS / NS 手柄实时显示，窗口贴边吸附与自定义设置。</p>
               <div class="tags"><span class="tag">Vue 3</span><span class="tag">Tauri 2</span><span class="tag">Win32</span></div>
             </div>
-            <div class="row-meta"><span class="lang rust"><i aria-hidden="true"></i>Rust</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+            <div class="row-meta"><span class="lang vue"><i aria-hidden="true"></i>Vue</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
-        <li class="row-item entry" data-kind="oss" data-stack="py">
-          <a class="row" href="https://github.com/illagerCPR/hanoi" target="_blank" rel="noopener">
+        <li class="row-item entry" data-kind="oss" data-stack="rust">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/hanoi" target="_blank" rel="noopener" aria-label="hanoi · 打开 GitHub 仓库"></a>
             <span class="no">10</span>
             <div>
-              <h3>hanoi <span class="lic" title="The Unlicense"><span class="sr-only">许可协议：</span>Unlicense</span></h3>
-              <p class="desc">汉诺塔游戏，GUI 与 CLI 双模式：3～10 盘自适应、点击／拖拽移动、自动演示、计分与求解动画，基于 Python 标准库。</p>
-              <div class="tags"><span class="tag">tkinter</span><span class="tag">GUI + CLI</span></div>
+              <h3>hanoi <span class="lic" title="GNU General Public License v3.0"><span class="sr-only">许可协议：</span>GPL-3.0</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/hanoi/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
+              <p class="desc">汉诺塔游戏（Rust 单文件可执行）：图形界面、终端界面与命令行三种入口，挑战／自动／推断三种模式，层数与成绩记录保存在程序旁。</p>
+              <div class="tags"><span class="tag">GUI · TUI · CLI</span><span class="tag">Rust 单文件</span></div>
             </div>
-            <div class="row-meta"><span class="lang py"><i aria-hidden="true"></i>Python</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+            <div class="row-meta"><span class="lang rust"><i aria-hidden="true"></i>Rust</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
-        <li class="row-item entry" data-kind="oss" data-stack="py">
-          <a class="row" href="https://github.com/illagerCPR/deepseek-harness-startup" target="_blank" rel="noopener">
+        <li class="row-item entry" data-kind="oss" data-stack="rust">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/video-watermark" target="_blank" rel="noopener" aria-label="video-watermark · 打开 GitHub 仓库"></a>
             <span class="no">11</span>
             <div>
-              <h3>deepseek-harness-startup <span class="lic" title="The Unlicense"><span class="sr-only">许可协议：</span>Unlicense</span></h3>
-              <p class="desc">Windows GUI 启动器：一键启动 DeepSeek Harness WebUI，支持本机与 LAN 模式，隐藏控制台常驻运行，可在桌面创建快捷方式。</p>
-              <div class="tags"><span class="tag">PyInstaller</span><span class="tag">Windows GUI</span></div>
-            </div>
-            <div class="row-meta"><span class="lang py"><i aria-hidden="true"></i>Python</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
-        </li>
-        <li class="row-item entry" data-kind="oss" data-stack="py">
-          <a class="row" href="https://github.com/illagerCPR/video-watermark" target="_blank" rel="noopener">
-            <span class="no">12</span>
-            <div>
-              <h3>video-watermark <span class="lic" title="The Unlicense"><span class="sr-only">许可协议：</span>Unlicense</span></h3>
-              <p class="desc">桌面视频水印软件：全屏平铺（文字／图片、可旋转）与 6 种移动轨迹，实时预览、批量处理与编码控制，Python + ffmpeg，支持 GPU 加速。</p>
+              <h3>video-watermark <span class="lic" title="GNU General Public License v3.0"><span class="sr-only">许可协议：</span>GPL-3.0</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/video-watermark/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
+              <p class="desc">桌面视频水印软件（Rust 重写版）：平铺（文字／图片、可旋转）与 7 种移动轨迹，GUI／TUI／CLI 三种入口，内置 FFmpeg，自动探测 NVENC／QSV／AMF 等硬件编解码。</p>
               <div class="tags"><span class="tag">ffmpeg</span><span class="tag">GPU 加速</span></div>
             </div>
-            <div class="row-meta"><span class="lang py"><i aria-hidden="true"></i>Python</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+            <div class="row-meta"><span class="lang rust"><i aria-hidden="true"></i>Rust</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
-        <li class="row-item entry" data-kind="oss" data-stack="node">
-          <a class="row" href="https://github.com/illagerCPR/LAN-Drop" target="_blank" rel="noopener">
-            <span class="no">13</span>
+        <li class="row-item entry" data-kind="oss" data-stack="kotlin">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/LAN-Drop" target="_blank" rel="noopener" aria-label="LAN-Drop · 打开 GitHub 仓库"></a>
+            <span class="no">12</span>
             <div>
-              <h3>LAN-Drop <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>LAN-Drop <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/LAN-Drop/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">局域网文件与文字传输：PC 作服务端、Android 作客户端，扫码／扫描／手输配对，文件走 HTTP 断点续传，数据不出局域网。</p>
               <div class="tags"><span class="tag">Kotlin</span><span class="tag">局域网传输</span></div>
             </div>
-            <div class="row-meta"><span class="lang node"><i aria-hidden="true"></i>Node.js</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+            <div class="row-meta"><span class="lang kotlin"><i aria-hidden="true"></i>Kotlin</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
         <li class="row-item entry" data-kind="oss" data-stack="java">
-          <a class="row" href="https://github.com/illagerCPR/the-truth" target="_blank" rel="noopener">
-            <span class="no">14</span>
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/the-truth" target="_blank" rel="noopener" aria-label="the-truth · 打开 GitHub 仓库"></a>
+            <span class="no">13</span>
             <div>
-              <h3>the-truth <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span></h3>
+              <h3>the-truth <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/the-truth/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">AE2 终局扩展（Minecraft 1.21.1 / NeoForge）：新增「确界」维度与量子入口，覆盖决定稳定性，维度产物反向增强主世界 AE2，永不静默删除玩家物品。</p>
               <div class="tags"><span class="tag">NeoForge</span><span class="tag">AE2 扩展</span></div>
             </div>
             <div class="row-meta"><span class="lang java"><i aria-hidden="true"></i>Java</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
         </li>
         <li class="row-item entry" data-kind="oss" data-stack="java">
-          <a class="row" href="https://github.com/illagerCPR/creative-container" target="_blank" rel="noopener">
-            <span class="no">15</span>
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/creative-container" target="_blank" rel="noopener" aria-label="creative-container · 打开 GitHub 仓库"></a>
+            <span class="no">14</span>
             <div>
-              <h3>creative-container <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span></h3>
+              <h3>creative-container <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/creative-container/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">整合包终局方块：像创造模式物品栏一样搜索取物，容器池物品不限量，可被 ME 存储总线与漏斗／Pipez／Create 抽取，并写入 ProjectE EMC。</p>
               <div class="tags"><span class="tag">NeoForge</span><span class="tag">整合包终局</span></div>
             </div>
             <div class="row-meta"><span class="lang java"><i aria-hidden="true"></i>Java</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
         </li>
         <li class="row-item entry" data-kind="oss" data-stack="java">
-          <a class="row" href="https://github.com/illagerCPR/uncrafting-table-limit" target="_blank" rel="noopener">
-            <span class="no">16</span>
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/uncrafting-table-limit" target="_blank" rel="noopener" aria-label="uncrafting-table-limit · 打开 GitHub 仓库"></a>
+            <span class="no">15</span>
             <div>
-              <h3>uncrafting-table-limit <span class="lic" title="GNU Lesser General Public License v2.1"><span class="sr-only">许可协议：</span>LGPL-2.1</span></h3>
+              <h3>uncrafting-table-limit <span class="lic" title="GNU Lesser General Public License v2.1"><span class="sr-only">许可协议：</span>LGPL-2.1</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/uncrafting-table-limit/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">为暮色森林拆解台加可配置限制的 NeoForge 模组：全局冷却、禁用、方块耐久与物品代价四种模式，服务端判定，用于服务器平衡。</p>
               <div class="tags"><span class="tag">NeoForge</span><span class="tag">服务器平衡</span><span class="tag">1.21.1</span></div>
             </div>
             <div class="row-meta"><span class="lang java"><i aria-hidden="true"></i>Java</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
         </li>
         <li class="row-item entry" data-kind="oss" data-stack="js">
-          <a class="row" href="https://github.com/illagerCPR/dsh-sudo-approve" target="_blank" rel="noopener">
-            <span class="no">17</span>
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/dsh-sudo-approve" target="_blank" rel="noopener" aria-label="dsh-sudo-approve · 打开 GitHub 仓库"></a>
+            <span class="no">16</span>
             <div>
-              <h3>dsh-sudo-approve <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>dsh-sudo-approve <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/dsh-sudo-approve/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">DSH 插件：智能体要执行 sudo 时，聊天输入框会变成授权面板，列出全部待执行命令，由你输入密码确认；拒绝或超时都会把结果回告智能体，并留审计日志。</p>
               <div class="tags"><span class="tag">DSH 插件</span><span class="tag">授权确认</span><span class="tag">Node.js</span></div>
             </div>
             <div class="row-meta"><span class="lang js"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
         </li>
         <li class="row-item entry" data-kind="oss" data-stack="js">
-          <a class="row" href="https://github.com/illagerCPR/dsh-init" target="_blank" rel="noopener">
-            <span class="no">18</span>
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/dsh-init" target="_blank" rel="noopener" aria-label="dsh-init · 打开 GitHub 仓库"></a>
+            <span class="no">17</span>
             <div>
-              <h3>dsh-init <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span></h3>
+              <h3>dsh-init <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/dsh-init/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">DSH 插件：注册 /init 斜杠命令，把 AGENTS.md 的调研与写作提示词作为一条用户消息发给智能体，让它为当前仓库创建或改进 AGENTS.md。</p>
               <div class="tags"><span class="tag">DSH 插件</span><span class="tag">AGENTS.md</span></div>
             </div>
             <div class="row-meta"><span class="lang js"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
+        </li>
+        <li class="row-item entry" data-kind="oss" data-stack="ts">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/fake-llm-provider" target="_blank" rel="noopener" aria-label="fake-llm-provider · 打开 GitHub 仓库"></a>
+            <span class="no">18</span>
+            <div>
+              <h3>fake-llm-provider <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="Docker 镜像 ghcr.io/illagercpr/fake-llm-provider">DOCKER</span><a class="flag" href="https://github.com/illagerCPR/fake-llm-provider/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
+              <p class="desc">假 LLM 上游：OpenAI 与 Anthropic 双协议兼容，回复内容、Token/s 速度、工具调用与 429／断流／慢首字等失败都可编排，用来验证客户端的流式与错误处理；Node 单进程或 Docker 一键启动。</p>
+              <div class="tags"><span class="tag">LLM 测试</span><span class="tag">OpenAI / Anthropic</span><span class="tag">Docker</span></div>
+            </div>
+            <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
+        </li>
+        <li class="row-item entry" data-kind="oss" data-stack="c">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/container-demo" target="_blank" rel="noopener" aria-label="container-demo · 打开 GitHub 仓库"></a>
+            <span class="no">19</span>
+            <div>
+              <h3>container-demo <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/container-demo/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
+              <p class="desc">minictr：约 700 行 C 实现的极简容器，直接用 clone(2) 与 pivot_root(2) 建命名空间、cgroup v2 限制资源，不依赖 Docker／Podman／runc，用来回答「容器到底是什么」。</p>
+              <div class="tags"><span class="tag">Linux 命名空间</span><span class="tag">cgroup v2</span><span class="tag">容器原理</span></div>
+            </div>
+            <div class="row-meta"><span class="lang c"><i aria-hidden="true"></i>C</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
       </ul>
     </section>
 
     <section class="sect" id="fork" data-section="fork" aria-labelledby="fork-title">
       <header class="sec-head">
-        <p class="kicker"><span class="idx">03</span><span class="lbl">/ FORKS</span><span class="meta-count" data-count="fork">01</span></p>
+        <p class="kicker"><span class="idx">03</span><span class="lbl">/ FORKS</span><span class="meta-count" data-count="fork">02</span></p>
         <h2 id="fork-title">分支项目</h2>
-        <p class="sub">从上游接手维护的分支，差异与修复都记录在案。</p>
+        <p class="sub">以上游仓库为起点继续开发或接手维护的分支，每处改动都记录在案。</p>
       </header>
 
       <ul class="rows">
         <li class="row-item entry" data-kind="fork" data-stack="java">
-          <a class="row feature" href="https://github.com/illagerCPR/AppliedE" target="_blank" rel="noopener">
-            <span class="no">19</span>
+          <div class="row feature">
+            <a class="row-cover" href="https://github.com/illagerCPR/AppliedE" target="_blank" rel="noopener" aria-label="AppliedE · 打开 GitHub 仓库"></a>
+            <span class="no">20</span>
             <div>
-              <h3>AppliedE <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span></h3>
+              <h3>AppliedE <span class="lic" title="GNU Lesser General Public License v3.0"><span class="sr-only">许可协议：</span>LGPL-3.0</span> <span class="flags"><a class="flag" href="https://github.com/illagerCPR/AppliedE/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
               <p class="desc">上游 AppliedE 的维护分支：把 ProjectE 的 EMC 接入 AE2 ME 网络；修复层级样板崩溃，新增 transmutationBatchSize 吞吐配置，适配 Minecraft 1.21.1 / NeoForge 与 NeoECO AE、Data Energistics。</p>
               <div class="tags"><span class="tag">维护分支</span><span class="tag">ProjectE</span><span class="tag">AE2</span><span class="tag">1.21.1</span></div>
             </div>
             <div class="row-meta"><span class="lang java"><i aria-hidden="true"></i>Java</span><span class="arrow" aria-hidden="true">→</span></div>
-          </a>
+          </div>
+        </li>
+        <li class="row-item entry" data-kind="fork" data-stack="ts">
+          <div class="row">
+            <a class="row-cover" href="https://github.com/illagerCPR/chat" target="_blank" rel="noopener" aria-label="chat · 打开 GitHub 仓库"></a>
+            <span class="no">21</span>
+            <div>
+              <h3>chat <span class="lic" title="MIT License"><span class="sr-only">许可协议：</span>MIT</span> <span class="flags"><span class="flag" title="Docker 镜像 ghcr.io/illagercpr/chat">DOCKER</span><span class="flag" title="GitHub Pages 部署">PAGES</span><span class="flag" title="Cloudflare Workers 部署">CF</span><a class="flag" href="https://github.com/illagerCPR/chat/releases" target="_blank" rel="noopener" title="GitHub Releases">RELEASES ↗</a></span></h3>
+              <p class="desc">上游 deepseek-ai/chat-demo 的分支（Aris Chat）：基于 DeepSeek API 的聊天客户端，静态托管即可用；也能用 Docker 自托管，把对话存进数据卷，或部署到 Cloudflare Workers + D1 + R2，另附 Android 打包。</p>
+              <div class="tags"><span class="tag">DeepSeek API</span><span class="tag">自托管</span><span class="tag">Cloudflare</span></div>
+            </div>
+            <div class="row-meta"><span class="lang ts"><i aria-hidden="true"></i>TypeScript</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
         </li>
       </ul>
     </section>
@@ -687,7 +739,7 @@
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
     var navCounts = Array.prototype.slice.call(document.querySelectorAll('[data-nav-count]'));
     var shownEl = document.getElementById('shown');
-    var totals = { web: 6, oss: 12, fork: 1 };
+    var totals = { web: 6, oss: 13, fork: 2 };
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
